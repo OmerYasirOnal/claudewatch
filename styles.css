@@ -1,0 +1,312 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  background: #F8F9FA;
+  color: #202124;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.logo-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.logo-dot.blue   { background: #4285F4; }
+.logo-dot.red    { background: #EA4335; }
+.logo-dot.yellow { background: #FBBC04; }
+.logo-dot.green  { background: #34A853; }
+
+h1 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #4285F4;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #5f6368;
+}
+
+main {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.06);
+}
+
+.input-section {
+  margin-bottom: 28px;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5f6368;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* Google-color animated border wrapper */
+.textarea-wrapper {
+  position: relative;
+  border-radius: 12px;
+  padding: 3px;
+  background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4);
+  background-size: 300% 100%;
+  animation: borderFlow 6s linear infinite;
+}
+
+.textarea-wrapper:focus-within {
+  animation: borderFlowFast 2s linear infinite;
+  box-shadow: 0 0 0 3px rgba(66,133,244,0.18);
+}
+
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #202124;
+  background: #fff;
+  resize: vertical;
+  outline: none;
+  line-height: 1.5;
+  display: block;
+  transition: background 0.2s;
+}
+
+textarea:focus {
+  background: #f8f9ff;
+}
+
+textarea::placeholder {
+  color: #bdc1c6;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #9aa0a6;
+  margin-top: 6px;
+}
+
+.char-count.near-limit {
+  color: #FBBC04;
+  font-weight: 600;
+}
+
+.char-count.at-limit {
+  color: #EA4335;
+  font-weight: 700;
+}
+
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #fff3f3;
+  border: 1px solid #EA4335;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #c5221f;
+  animation: fadeIn 0.2s ease;
+}
+
+.warning.hidden {
+  display: none;
+}
+
+/* QR section */
+.qr-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 300px;
+  height: 300px;
+  border: 2px dashed #dadce0;
+  border-radius: 16px;
+  background: #fafafa;
+  color: #bdc1c6;
+  font-size: 0.875rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+/* Google-color frame around QR output */
+.qr-frame {
+  display: none;
+  padding: 4px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #4285F4 0%, #EA4335 33%, #FBBC04 66%, #34A853 100%);
+  box-shadow: 0 4px 20px rgba(66,133,244,0.22);
+}
+
+.qr-frame.visible {
+  display: inline-flex;
+}
+
+.qr-output {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 300px;
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  transition: opacity 0.3s;
+}
+
+.qr-output.hidden {
+  display: none;
+}
+
+.qr-output canvas,
+.qr-output img {
+  width: 300px !important;
+  height: 300px !important;
+  display: block;
+}
+
+/* Download button — Google red → orange gradient */
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(90deg, #EA4335 0%, #FF7043 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.1s, opacity 0.2s;
+  letter-spacing: 0.1px;
+  box-shadow: 0 2px 8px rgba(234,67,53,0.3);
+}
+
+.download-btn:hover:not(:disabled) {
+  filter: brightness(1.1) saturate(1.15);
+  box-shadow: 0 4px 16px rgba(234,67,53,0.4);
+}
+
+.download-btn:active:not(:disabled) {
+  transform: scale(0.98);
+  filter: brightness(0.95);
+}
+
+.download-btn:disabled {
+  background: linear-gradient(90deg, #dadce0 0%, #e8eaed 100%);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: #9aa0a6;
+}
+
+/* Animations */
+@keyframes borderFlow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+@keyframes borderFlowFast {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes qrAppear {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.qr-output.appear {
+  animation: qrAppear 0.25s ease;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  main {
+    padding: 24px 18px;
+  }
+
+  .qr-placeholder,
+  .qr-output {
+    width: 260px;
+    height: 260px;
+  }
+
+  .qr-output canvas,
+  .qr-output img {
+    width: 260px !important;
+    height: 260px !important;
+  }
+}
